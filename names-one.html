@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Enter your name — One player — Tic Tac Toe</title>
+      <link rel="stylesheet" href="styles.css" />
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+      <link
+         href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap"
+         rel="stylesheet"
+      />
+   </head>
+   <body class="page-names">
+      <header class="site-header">
+         <h1 class="logo">Roderick Tic Tac Toe</h1>
+      </header>
+
+      <main class="main-content">
+         <h2 class="names-heading">One player vs computer — Your name</h2>
+         <p class="names-sub">You play as X; the computer plays as O.</p>
+
+         <form class="names-form" action="game.html" method="get">
+            <input type="hidden" name="mode" value="one" />
+            <label class="form-label" for="p1">Your name</label>
+            <input
+               class="form-input"
+               type="text"
+               id="p1"
+               name="p1"
+               placeholder="Your name"
+               autocomplete="name"
+               required
+               maxlength="40"
+            />
+            <button type="submit" class="btn btn-primary">Start game</button>
+         </form>
+
+         <a href="mode.html" class="back-link">← Back to mode</a>
+      </main>
+
+      <footer class="site-footer">
+         <p>
+            SET08101/401/801 Web Technologies 2025–2026 — Game logic runs in the browser on the game
+            page (JavaScript).
+         </p>
+      </footer>
+   </body>
+</html>

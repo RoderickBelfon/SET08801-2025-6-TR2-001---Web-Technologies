@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Game board — Tic Tac Toe</title>
+      <link rel="stylesheet" href="styles.css" />
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+      <link
+         href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap"
+         rel="stylesheet"
+      />
+   </head>
+   <body class="page-game">
+      <header class="site-header">
+         <h1 class="logo" style="margin-bottom: 1rem">Roderick Tic Tac Toe</h1>
+      </header>
+
+      <main class="main-content game-layout">
+         <aside class="game-sidebar" aria-labelledby="game-sidebar-title">
+            <div class="game-sidebar-inner">
+               <p class="game-sidebar-label">How to play</p>
+               <h2 class="game-sidebar-title" id="game-sidebar-title">Game board</h2>
+               <ul class="game-rules">
+                  <li>
+                     Names are required before play: use the name screen after choosing a mode.
+                  </li>
+                  <li>
+                     <span class="game-rules-mark game-rules-mark-x">X</span> always goes first.
+                  </li>
+                  <li>
+                     In one-player mode you are
+                     <span class="game-rules-mark game-rules-mark-x">X</span> and the computer is
+                     <span class="game-rules-mark game-rules-mark-o">O</span>.
+                  </li>
+               </ul>
+               <div
+                  class="game-actions game-actions--sidebar"
+                  role="group"
+                  aria-label="Game actions"
+               >
+                  <button type="button" class="btn btn-secondary" id="btn-new-game">
+                     New game
+                  </button>
+                  <a href="mode.html" class="btn btn-secondary" id="link-change-mode"
+                     >Change mode</a
+                  >
+               </div>
+            </div>
+         </aside>
+
+         <div class="game-main">
+            <div class="player-avatar player-avatar--x" id="avatar-wrap-x">
+               <div class="player-avatar-face player-avatar-face--x" aria-hidden="true">
+                  <img
+                     class="player-avatar-img"
+                     id="avatar-img-x"
+                     alt=""
+                     width="128"
+                     height="128"
+                     decoding="async"
+                  />
+                  <span class="player-avatar-fallback" id="avatar-initial-x" hidden>?</span>
+               </div>
+               <span class="player-avatar-role">X</span>
+               <span class="player-avatar-name" id="avatar-name-x"></span>
+            </div>
+
+            <div class="game-main-column">
+               <div class="turn-indicator" id="turn-indicator" aria-live="polite">
+                  <p class="turn-indicator-line" id="turn-line">
+                     <span id="turn-line-full"></span>
+                  </p>
+               </div>
+
+               <div class="board-wrap" id="board-wrap">
+                  <div
+                     class="game-end-overlay"
+                     id="game-end-overlay"
+                     hidden
+                     aria-hidden="true"
+                     role="dialog"
+                     aria-modal="true"
+                     aria-labelledby="end-headline"
+                     aria-describedby="end-detail"
+                  >
+                     <div class="game-end-card">
+                        <p class="game-end-headline" id="end-headline"></p>
+                        <p class="game-end-detail" id="end-detail"></p>
+                        <button type="button" class="btn btn-primary" id="btn-overlay-new-game">
+                           New game
+                        </button>
+                     </div>
+                  </div>
+                  <div class="board" id="board" role="grid" aria-label="Tic Tac Toe board">
+                     <button
+                        type="button"
+                        class="cell"
+                        data-index="0"
+                        aria-label="Cell 1, empty"
+                     ></button>
+                     <button
+                        type="button"
+                        class="cell"
+                        data-index="1"
+                        aria-label="Cell 2, empty"
+                     ></button>
+                     <button
+                        type="button"
+                        class="cell"
+                        data-index="2"
+                        aria-label="Cell 3, empty"
+                     ></button>
+                     <button
+                        type="button"
+                        class="cell"
+                        data-index="3"
+                        aria-label="Cell 4, empty"
+                     ></button>
+                     <button
+                        type="button"
+                        class="cell"
+                        data-index="4"
+                        aria-label="Cell 5, empty"
+                     ></button>
+                     <button
+                        type="button"
+                        class="cell"
+                        data-index="5"
+                        aria-label="Cell 6, empty"
+                     ></button>
+                     <button
+                        type="button"
+                        class="cell"
+                        data-index="6"
+                        aria-label="Cell 7, empty"
+                     ></button>
+                     <button
+                        type="button"
+                        class="cell"
+                        data-index="7"
+                        aria-label="Cell 8, empty"
+                     ></button>
+                     <button
+                        type="button"
+                        class="cell"
+                        data-index="8"
+                        aria-label="Cell 9, empty"
+                     ></button>
+                  </div>
+                  <div
+                     class="board-legend"
+                     id="board-legend"
+                     role="group"
+                     aria-label="Player legend"
+                  >
+                     <div class="legend-side legend-x" id="legend-x-wrap">
+                        <span class="x">X</span> <span id="legend-x-name">Player 1</span>
+                     </div>
+                     <span class="board-legend-vs" aria-hidden="true">vs</span>
+                     <div class="legend-side legend-o" id="legend-o-wrap">
+                        <span class="o">O</span> <span id="legend-o-name">Player 2</span>
+                     </div>
+                  </div>
+               </div>
+            </div>
+
+            <div class="player-avatar player-avatar--o" id="avatar-wrap-o">
+               <div class="player-avatar-face player-avatar-face--o" aria-hidden="true">
+                  <img
+                     class="player-avatar-img"
+                     id="avatar-img-o"
+                     alt=""
+                     width="128"
+                     height="128"
+                     decoding="async"
+                  />
+                  <span class="player-avatar-fallback" id="avatar-initial-o" hidden>?</span>
+               </div>
+               <span class="player-avatar-role">O</span>
+               <span class="player-avatar-name" id="avatar-name-o"></span>
+            </div>
+         </div>
+      </main>
+
+      <footer class="site-footer">
+         <p>SET08101/401/801 Web Technologies 2025–2026</p>
+      </footer>
+      <script src="game.js" defer></script>
+   </body>
+</html>
